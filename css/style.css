@@ -1,0 +1,335 @@
+/* SAKSU v13 — reskin mengikuti sistem desain referensi (token nextsalon.co.id).
+   Font Jost + Bootstrap di-host lokal (fonts/, css/bootstrap.min.css). Tanpa aset eksternal,
+   tanpa Google Fonts, tanpa dark mode. Radius 0 di semua elemen. */
+@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(../fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url(../fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:'Jost';font-weight:600;font-display:swap;src:url(../fonts/jost-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:'Jost';font-weight:700;font-display:swap;src:url(../fonts/jost-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:'Jost';font-weight:800;font-display:swap;src:url(../fonts/jost-latin-700-normal.woff2) format("woff2")}
+:root{
+  --oranye:#F73F03;--oranye-hover:#D63A16;--oranye-muda:#FD7649;
+  --coklat:#271F1F;--pekat:#221212;--krem:#F7F4F0;
+  --bg:#FFF9F7;--surface:#F5EFED;--surface-raised:#EDE8E6;
+  --text:#1D1310;--text-muted:#716A67;
+  --abu:#716A67;--abu-gelap:#A1A1A1;--garis:#DBD6D4;
+  --merah:#b42b00;--hijau:#271F1F;
+  --nav-height:72px;
+  --bs-body-font-family:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --bs-body-color:#1D1310;--bs-body-bg:#FFF9F7;
+  --bs-border-radius:0;--bs-border-radius-sm:0;--bs-border-radius-lg:0;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:17px;font-weight:400;line-height:1.8;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--oranye);text-decoration:none;transition:color .25s ease}
+a:hover{color:var(--oranye-hover)}
+ul,ol{list-style:none;padding:0;margin:0}
+h1,h2,h3,h4,h5,h6{font-family:'Jost',sans-serif;font-weight:700;line-height:1.15;margin:0 0 .5em;color:var(--text)}
+:focus-visible{outline:3px solid var(--oranye-muda);outline-offset:2px}
+.lebar-isi{max-width:920px}
+
+/* Skala tipografi ala referensi */
+.display-xl{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:700;line-height:1.1;letter-spacing:0;text-transform:capitalize}
+.display-lg{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.15;text-transform:capitalize}
+.display-md{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:600;line-height:1.2}
+.heading{font-size:1.35rem;font-weight:700;line-height:1.25}
+.body-lg{font-size:1.15rem;font-weight:400;line-height:1.75}
+.body-md{font-size:1rem;font-weight:400;line-height:1.75}
+.body-sm{font-size:.9rem;font-weight:500;line-height:1.5}
+.text-muted{color:var(--text-muted)}
+.text-primary{color:var(--primary,var(--oranye))}
+
+/* Tombol ala referensi: tinggi 56px, padding 16px 36px */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Jost',sans-serif;font-size:.95rem;font-weight:500;text-transform:capitalize;padding:16px 36px;min-height:56px;border:1px solid transparent;border-radius:0;cursor:pointer;transition:all .2s ease;letter-spacing:.02em;text-decoration:none}
+.btn-utama,.btn-utama:disabled{background:var(--oranye);color:#fff}
+.btn-utama:hover,.btn-utama:active,.btn.btn-utama:first-child:active{background:var(--oranye-hover);color:#fff}
+.btn-gelap{background:var(--coklat);color:#fff}
+.btn-gelap:hover{background:#000;color:#fff}
+.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08);color:#fff}
+.btn-outline-dark{background:transparent;color:var(--text);border:1px solid var(--garis)}
+.btn-outline-dark:hover{border-color:var(--oranye);color:var(--oranye)}
+.btn-bahaya{border-color:var(--merah);color:var(--merah);background:transparent}
+.btn-bahaya:hover{background:var(--merah);color:#fff}
+.btn-kecil{min-height:42px;padding:10px 22px;font-size:.875rem}
+.btn-penuh{width:100%}
+.btn-hero{min-height:56px;padding:16px 36px}
+
+/* Header: fixed, transparan di atas hero beranda, gelap saat di-scroll / di halaman dalam */
+.header-situs{background:var(--pekat);position:fixed;top:0;left:0;right:0;z-index:999;transition:background-color .3s ease,box-shadow .3s ease}
+body.beranda .header-situs{background:transparent}
+.header-situs.scrolled{background:rgba(34,18,18,.95);backdrop-filter:blur(8px)}
+body.beranda .header-situs.scrolled{background:rgba(34,18,18,.95);backdrop-filter:blur(8px)}
+.bar-atas{display:flex;align-items:center;justify-content:space-between;min-height:var(--nav-height);gap:16px}
+.logo{color:#fff;font-weight:700;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;margin-right:auto}
+.logo span{color:var(--oranye)}
+.nav-menu{display:flex;align-items:center;gap:8px;list-style:none;margin:0;padding:0}
+.nav-menu a{color:rgba(255,255,255,.75);font-size:.95rem;font-weight:500;padding:8px 14px;text-decoration:none;transition:color .2s}
+.nav-menu a.aktif,.nav-menu a:hover{color:#fff}
+.nav-menu a.aktif{color:var(--oranye)}
+.aksi-kanan{display:flex;align-items:center;gap:12px}
+#btnHamburger{display:none;background:none;border:0;padding:8px;color:#fff;cursor:pointer}
+#btnHamburger svg,.btn-tutup svg{width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none}
+
+/* Hero ala referensi: foto full-bleed, overlay gelap kiri-ke-kanan, teks rata kiri */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--coklat);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,18,18,.92) 0%,rgba(34,18,18,.7) 50%,rgba(34,18,18,.4) 100%),url(../img/hero.jpg) center/cover no-repeat}
+.hero-content{position:relative;z-index:2;padding-top:calc(var(--nav-height) + 40px);padding-bottom:80px;max-width:640px}
+.hero-label{display:inline-block;font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--oranye);margin-bottom:20px}
+.hero h1{color:#fff;margin-bottom:24px}
+.hero p.sub-hero{color:rgba(255,255,255,.75);font-size:1.1rem;line-height:1.7;margin-bottom:36px;max-width:480px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.judul-hero{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:700;line-height:1.1}
+.sub-hero{color:rgba(255,255,255,.75);font-size:1.1rem;line-height:1.7;margin-bottom:36px;max-width:480px}
+.isi-hero{position:relative;z-index:2;padding-top:calc(var(--nav-height) + 40px);padding-bottom:80px;max-width:640px}
+
+/* Header halaman dalam ala referensi: gelap, breadcrumb, judul besar */
+.page-header{background:var(--coklat);padding:calc(var(--nav-height) + 60px) 0 60px;color:#fff}
+.page-header h1{color:#fff;margin-bottom:12px}
+.page-header p{color:rgba(255,255,255,.7);max-width:480px;margin:0}
+.breadcrumb{display:flex;gap:8px;font-size:.85rem;margin-bottom:20px;color:rgba(255,255,255,.5)}
+.breadcrumb a{color:rgba(255,255,255,.7)}
+.breadcrumb a:hover{color:var(--oranye)}
+.remah{background:var(--coklat);padding:16px 0;font-size:.92rem;color:rgba(255,255,255,.6)}
+.remah a{color:rgba(255,255,255,.75);text-decoration:none}
+.remah a:hover{color:var(--oranye)}
+
+/* Section ala referensi */
+.section{padding:100px 0}
+.section-sm{padding:70px 0}
+.section-header{margin-bottom:48px}
+.section-header .label,.label{display:inline-block;font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--oranye);margin-bottom:12px}
+.section-header h2{margin-bottom:16px}
+.section-header p{color:var(--text-muted);max-width:520px;margin:0}
+.bg-surface{background:var(--surface)}
+.bg-accent{background:var(--coklat);color:#fff}
+.bg-accent h2,.bg-accent h3{color:#fff}
+.bg-accent .text-muted{color:rgba(255,255,255,.65)}
+.bagian{padding:100px 0}
+.bagian h2{margin-top:0}
+.bagian-putih{background:#fff}
+
+/* Kartu layanan ala referensi: border tipis, naik sedikit + border oranye saat hover */
+.service-grid,.grid-layanan{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:576px){.service-grid,.grid-layanan{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:992px){.service-grid,.grid-layanan{grid-template-columns:repeat(3,1fr);gap:24px}}
+@media(min-width:992px){.grid-layanan{grid-template-columns:repeat(4,1fr)}}
+.service-card,.kartu-layanan{background:var(--bg);border:1px solid var(--garis);border-radius:0;overflow:hidden;transition:border-color .25s,transform .25s;height:100%;display:flex;flex-direction:column}
+.service-card:hover,.kartu-layanan:hover{border-color:var(--oranye);transform:translateY(-3px)}
+.service-card-img,.kartu-layanan-img{height:200px;background:var(--surface-raised);overflow:hidden}
+.service-card-img img,.kartu-layanan-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.service-card:hover .service-card-img img,.kartu-layanan:hover .kartu-layanan-img img{transform:scale(1.04)}
+.service-card-body,.kartu-layanan-isi{padding:24px;flex:1;display:flex;flex-direction:column}
+.service-card .category,.kartu-layanan .category{font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--oranye);margin-bottom:8px}
+.service-card h3,.kartu-layanan h3{font-size:1.2rem;margin-bottom:10px}
+.service-card p,.kartu-layanan p{color:var(--text-muted);font-size:.95rem;line-height:1.6;margin-bottom:20px;flex:1}
+.service-card .price,.kartu-layanan .price{font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:16px}
+.kartu-layanan img{width:100%;height:200px;object-fit:cover}
+
+/* Statistik ala referensi: angka oranye besar, label redup, rata tengah */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+@media(min-width:768px){.stats-grid{grid-template-columns:repeat(4,1fr);gap:24px}}
+.stat-item{text-align:center}
+.stat-item .number{font-size:clamp(2rem,4vw,2.8rem);font-weight:700;color:var(--oranye);line-height:1.1;margin-bottom:6px}
+.stat-item .label{font-size:.9rem;color:rgba(255,255,255,.7);font-weight:400}
+.statistik{background:var(--coklat);color:#fff;padding:70px 0;border-top:4px solid var(--oranye)}
+
+/* Baris fitur ala referensi: foto + teks berdampingan */
+.feature-row{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+@media(min-width:992px){.feature-row{grid-template-columns:1fr 1fr;gap:60px}}
+.feature-img{height:360px;background:var(--surface-raised);overflow:hidden}
+.feature-img img{width:100%;height:100%;object-fit:cover}
+@media(min-width:992px){.feature-img{height:460px}}
+.foto-tentang{width:100%;height:380px;object-fit:cover}
+
+/* Testimoni ala referensi: kartu putih berborder + penulis beravatar inisial */
+.grid-testimoni{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:24px}
+.testimonial-card,.kartu-testimoni{background:var(--bg);border:1px solid var(--garis);padding:32px 28px;border-radius:0;height:100%;margin:0;position:relative}
+.testimonial-card .quote,.kartu-testimoni p{font-size:1.05rem;line-height:1.7;color:var(--text);margin-bottom:24px}
+.testimonial-card .author{display:flex;align-items:center;gap:14px}
+.testimonial-card .avatar,.kartu-testimoni .avatar{width:44px;height:44px;border-radius:50%;background:var(--surface-raised);overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--oranye);font-size:1.1rem;flex-shrink:0}
+.testimonial-card .name,.kartu-testimoni .nama-testimoni{font-weight:600;font-size:.95rem;color:var(--text);margin:0}
+.testimonial-card .role{font-size:.8rem;color:var(--text-muted)}
+.kartu-testimoni .nama-testimoni{margin:0}
+
+/* Ajakan / CTA ala referensi: latar gelap, rata tengah */
+.cta-banner,.ajakan{background:var(--coklat);padding:80px 0;text-align:center;color:#fff}
+.cta-banner h2,.ajakan h2{color:#fff;margin-bottom:16px}
+.cta-banner p,.ajakan p{color:rgba(255,255,255,.7);max-width:440px;margin:0 auto 32px}
+
+/* Slogan sebelum footer */
+.slogan{background:#fff;padding:48px 0;text-align:center}
+.slogan p{font-size:1.3rem;font-weight:600;color:var(--coklat);max-width:720px;margin:0 auto;line-height:1.5}
+
+/* Footer ala referensi: grid 4 kolom + baris besar SAKSU di atas */
+footer{background:#1a1615;color:rgba(255,255,255,.7);padding:60px 0 30px;font-size:.95rem}
+footer strong{color:#fff}
+.foot-besar{font-size:clamp(2.2rem,8vw,4rem);font-weight:700;line-height:1.1;color:#fff;margin:0 0 32px;max-width:14ch}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:48px}
+@media(min-width:768px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}}
+.footer-brand{font-size:1.4rem;font-weight:700;color:#fff;letter-spacing:.04em;margin-bottom:14px;text-transform:uppercase}
+.footer-brand span{color:var(--oranye)}
+.footer-grid p{font-size:.95rem;line-height:1.7;max-width:280px}
+.footer-grid h5{color:#fff;font-size:.9rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.footer-grid ul li{margin-bottom:10px}
+.footer-grid ul a{font-size:.95rem;color:rgba(255,255,255,.65)}
+.footer-grid ul a:hover{color:var(--oranye)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.85rem}
+.wa-besar{color:#fff;font-size:1.6rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.wa-besar:hover{color:var(--oranye)}
+.tautan{display:flex;flex-wrap:wrap;gap:16px}
+.tautan a{color:#fff;text-decoration:none}
+.copyright{margin:32px 0 0;font-size:.85rem}
+
+/* Papan jadwal hari ini (fitur v11/v12 dipertahankan): strip barber pole */
+.papan-wrap{padding:40px 0 8px}
+.papan-jadwal{background:#222323;color:#fff;padding:32px 32px 20px 56px;position:relative;max-width:680px;margin:0 auto}
+.papan-jadwal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;background:repeating-linear-gradient(135deg,var(--oranye) 0 10px,#fff 10px 20px,var(--coklat) 20px 30px)}
+.papan-jadwal h2{font-size:1.5rem;margin:0 0 4px;color:#fff}
+.papan-tanggal{color:var(--abu-gelap);margin:0 0 16px}
+.baris-slot{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #2c2d2e;font-weight:500}
+.baris-slot .status-slot{color:var(--abu-gelap)}
+.btn-ambil{background:none;border:0;border-bottom:1px solid var(--oranye);color:var(--oranye);font-weight:500;padding:0;text-decoration:none;cursor:pointer}
+.papan-kosong{color:var(--abu-gelap);margin:0}
+
+/* Judul bagian & kelompok layanan bernomor (v12 dipertahankan) */
+.judul-bagian{border-bottom:1px solid var(--garis);padding-bottom:16px}
+.judul-kelompok{display:flex;align-items:baseline;gap:16px;margin:48px 0 8px}
+.judul-kelompok:first-child{margin-top:32px}
+.nomor-kelompok{color:var(--oranye);font-size:1.4rem;font-weight:800}
+.jumlah-kelompok{margin-left:auto;color:var(--abu);font-size:.95rem;white-space:nowrap}
+
+/* Baris harga: hover jadi blok oranye penuh (fitur v11/v12 dipertahankan) */
+.daftar-harga{list-style:none;padding:0;margin:0}
+.daftar-harga li{border-bottom:1px solid var(--garis)}
+.baris-harga{display:flex;justify-content:space-between;gap:24px;padding:20px 16px;color:inherit;text-decoration:none}
+.baris-harga:hover{background:var(--oranye);color:#fff}
+.baris-harga:hover .nama{color:#fff}
+.baris-harga:hover .ket{color:#ffe9e0}
+.baris-harga:hover .harga-daftar{color:#fff}
+.baris-harga .nama{display:block;font-weight:600;font-size:1.25rem}
+.baris-harga .ket{display:block;color:var(--abu);font-size:.95rem}
+.kolom-harga{text-align:right;white-space:nowrap}
+.harga-daftar{color:var(--oranye);font-weight:700;font-size:1.25rem;white-space:nowrap}
+.lencana,.badge-hemat,.promo-badge{font-size:.8rem;color:var(--oranye);margin-left:8px;font-weight:600}
+.promo-badge{margin:0}
+
+/* Booking: stepper angka besar ala v12 */
+.stepper{display:flex;gap:0;border-bottom:1px solid var(--garis);margin:28px 0;overflow-x:auto}
+.step{flex:1;text-align:left;padding:16px 16px 16px 0;background:none;border:0;border-bottom:3px solid transparent;color:var(--abu);white-space:nowrap;cursor:pointer;font-family:'Jost',sans-serif;font-size:1rem}
+.step .no{display:block;font-size:2rem;font-weight:800;line-height:1;margin-bottom:4px;color:var(--abu)}
+.step.aktif{border-color:var(--oranye);color:var(--text);font-weight:600}
+.step.aktif .no{color:var(--oranye)}
+.step.selesai{color:var(--text)}
+.step.selesai .no{color:var(--coklat)}
+
+/* Banner promo: kartu putih dengan aksen oranye kiri */
+.promo-banner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--garis);border-left:4px solid var(--oranye);padding:24px;margin-bottom:32px}
+.promo-banner h4{margin:0 0 4px}
+.promo-banner p{margin:0;color:var(--text-muted);font-size:.95rem}
+
+/* Kartu pilih layanan & hairstylist (dibuat booking.js) */
+.card-layanan-pilih{display:flex;align-items:center;gap:14px;padding:14px 12px;border-bottom:1px solid var(--garis);cursor:pointer;background:var(--bg);transition:background .2s,box-shadow .2s}
+.card-layanan-pilih:hover{background:#fff}
+.card-layanan-pilih img{width:64px;height:64px;object-fit:cover;flex-shrink:0}
+.card-layanan-pilih input{accent-color:var(--oranye);margin-left:auto}
+.card-layanan-pilih .info{flex:1}
+.card-layanan-pilih .nama,.card-hairstylist-pilih .nama{font-weight:600}
+.card-layanan-pilih .detail,.role{color:var(--abu);font-size:.92rem}
+.selected{background:#fff;box-shadow:inset 3px 0 var(--oranye)}
+.grid-pilih-hairstylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:32px}
+.card-hairstylist-pilih{border:1px solid var(--garis);padding:20px 16px;cursor:pointer;background:var(--bg);text-align:left;transition:border-color .2s,background .2s}
+.card-hairstylist-pilih:hover{border-color:var(--oranye);background:#fff}
+.card-hairstylist-pilih.selected{border-color:var(--oranye);background:#fff;box-shadow:inset 3px 0 var(--oranye)}
+.card-hairstylist-pilih img{width:72px;height:72px;object-fit:cover;margin-bottom:12px}
+.card-hairstylist-pilih .rating{color:var(--abu);font-size:.9rem}
+
+/* Slot jam */
+.slot-grid{display:flex;flex-wrap:wrap;gap:8px}
+.slot{border:1px solid var(--coklat);background:#fff;color:var(--coklat);border-radius:0;padding:10px 18px;cursor:pointer;font-family:'Jost',sans-serif;font-size:1rem;transition:all .2s}
+.slot:hover{border-color:var(--oranye);color:var(--oranye)}
+.slot.dipilih{background:var(--oranye);border-color:var(--oranye);color:#fff}
+.slot.penuh{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+
+/* Form ala referensi: label kecil tebal, input 14px 16px, fokus ring oranye */
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:.875rem;font-weight:500;margin-bottom:8px;color:var(--text)}
+.form-group .checkbox-label{display:flex;gap:10px;font-weight:400;font-size:1rem}
+.form-control,.form-select{font-family:'Jost',sans-serif;font-size:1rem;padding:14px 16px;border:1px solid var(--garis);border-radius:0;background:var(--bg);color:var(--text);width:100%;transition:border-color .2s,box-shadow .2s}
+.form-control:focus,.form-select:focus{outline:none;border-color:var(--oranye);box-shadow:0 0 0 1px var(--oranye)}
+.form-control::placeholder{color:var(--text-muted)}
+.error-msg{display:none;color:var(--merah);font-size:.9rem}
+.error-msg.tampil,.error-msg.show,.has-error .error-msg{display:block}
+.nav-step{display:flex;justify-content:space-between;gap:12px;margin-top:32px}
+
+/* Panel & ringkasan (panel ringkasan gelap dipertahankan) */
+.panel{border:1px solid var(--garis);background:var(--surface);padding:24px}
+.panel h3{margin-bottom:16px}
+.panel-ringkasan{background:var(--coklat);color:#fff;border-color:var(--coklat)}
+.panel-ringkasan h3{color:#fff}
+.panel-ringkasan .ringkasan-item{border-bottom-color:#3a2e2e}
+.panel-ringkasan .ringkasan-item span:first-child{color:var(--abu-gelap)}
+.panel-ringkasan .ringkasan-item .nilai{color:#fff}
+.panel-ringkasan .total .nilai{color:var(--oranye)}
+.panel-ringkasan .info-bayar{color:var(--abu-gelap)}
+.ringkasan-item,.baris-detail,.fakta-baris{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--garis)}
+.ringkasan-item .nilai,.baris-detail span:last-child{text-align:right;font-weight:500}
+.total .nilai,.total-akhir span:last-child,.nilai-fakta{color:var(--oranye);font-weight:700}
+.info-bayar,.catatan-lokasi{font-size:.9rem;color:var(--abu);margin-top:16px}
+
+/* Modal ala referensi */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(34,18,18,.75);z-index:50;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.buka{display:flex}
+.modal-kotak{background:var(--bg);padding:32px 24px;max-width:420px;width:100%;position:relative;text-align:center;border:none}
+.btn-tutup{position:absolute;top:8px;right:8px;background:none;border:0;cursor:pointer}
+.modal-kode,.kode-booking{color:var(--oranye);font-size:2.4rem;font-weight:800;margin:14px 0}
+
+/* Konfirmasi: kartu tiket gelap + riwayat bernomor */
+.konfirmasi-wrap{max-width:680px}
+.kartu-konfirmasi{background:var(--coklat);color:#fff;padding:32px}
+.kartu-konfirmasi h1{color:#fff}
+.kartu-konfirmasi .label-atas{color:var(--abu-gelap)}
+.kartu-konfirmasi .baris-detail{border-bottom-color:#3a2e2e}
+.kartu-konfirmasi .baris-detail span:first-child{color:var(--abu-gelap)}
+.kartu-konfirmasi .catatan-lokasi{color:var(--abu-gelap)}
+.kartu-konfirmasi .btn-outline{border-color:#fff;background:transparent;color:#fff}
+.kartu-konfirmasi .btn-outline:hover{background:#fff;color:var(--coklat)}
+.label-atas{color:var(--abu);margin:0}
+.aksi-konfirmasi{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.riwayat-wrap{margin-top:40px;border-top:1px solid var(--garis);padding-top:24px}
+.riwayat-item{display:flex;justify-content:space-between;gap:12px;padding:18px 20px;border:1px solid var(--garis);background:var(--surface);cursor:pointer;font-size:.95rem;margin-bottom:14px;transition:background .2s,color .2s}
+.aktif-kartu{background:#fff;border-color:var(--oranye)}
+.nomor-riwayat{color:var(--oranye);font-weight:800;margin-right:4px}
+.riwayat-item:hover{background:var(--oranye);color:#fff;border-color:var(--oranye)}
+.riwayat-item:hover span{color:#ffe9e0!important}
+.riwayat-item:hover strong{color:#fff}
+
+/* Tentang: foto, tabel jam, kartu lokasi */
+.foto-biasa{margin:32px 0}
+.foto-biasa img{width:100%}
+figcaption{color:var(--abu);font-size:.88rem;margin-top:8px}
+.table{--bs-table-bg:transparent}
+.status-libur{color:var(--oranye)}
+.kartu-lokasi{background:var(--bg);border:1px solid var(--garis);overflow:hidden;transition:border-color .25s,transform .25s}
+.kartu-lokasi:hover{border-color:var(--oranye);transform:translateY(-3px)}
+.kartu-lokasi img{width:100%;height:220px;object-fit:cover}
+.lokasi-isi{padding:24px}
+.lokasi-isi p{color:var(--abu);font-size:.95rem}
+
+/* Toast & reveal */
+#wrapperToast{position:fixed;right:16px;bottom:16px;z-index:60}
+#wrapperToast .toast{display:block;opacity:1;background:var(--coklat);color:#fff;padding:12px 18px;margin-top:8px}
+#wrapperToast .toast.merah{background:var(--merah)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.tampak{opacity:1;transform:translateY(0)}
+
+/* Responsif */
+@media(max-width:767px){
+.nav-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--pekat);flex-direction:column;gap:14px;padding:16px 24px}
+.nav-menu.buka{display:flex}
+#btnHamburger{display:block}
+.hero{min-height:88vh}
+.section,.bagian{padding:70px 0}
+}
+@media print{.header-situs,footer,.aksi-konfirmasi,.riwayat-wrap{display:none}}

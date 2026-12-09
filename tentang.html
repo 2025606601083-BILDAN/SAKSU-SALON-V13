@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang &amp; Kontak - SAKSU Salon</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header: logo teks + navigasi + tombol Booking -->
+  <header class="header-situs">
+    <div class="container bar-atas">
+      <a href="index.html" class="logo">SAKSU<span>.</span></a>
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+        </ul>
+      </nav>
+      <div class="aksi-kanan">
+        <a href="booking.html" class="btn btn-utama btn-kecil">Booking</a>
+        <button type="button" id="btnHamburger" title="Menu" aria-label="Buka menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <span>Tentang</span>
+        </div>
+        <h1 class="display-lg">Tentang SAKSU</h1>
+        <p>SAKSU awalnya buka di garasi rumah di Pringsewu tahun 2021. Waktu itu cuma dua teman kuliah patungan beli satu kursi cukur bekas sama alat seadanya.</p>
+      </div>
+    </header>
+
+    <!-- Cerita -->
+    <section class="section">
+      <div class="container">
+        <div class="feature-row">
+          <div class="feature-img reveal">
+            <img src="img/interior.jpg" alt="Interior salon SAKSU Pringsewu" loading="lazy">
+          </div>
+          <div class="reveal">
+            <span class="label">Cerita Kami</span>
+            <h2 class="display-md mt-2">Dari garasi, buat teman satu jurusan</h2>
+            <p class="body-lg text-muted mt-3">Yang datang awalnya teman-teman satu jurusan, lama-lama makin ramai sampai akhir pekan sering penuh.</p>
+            <p class="body-md text-muted">Sekarang kami jalan bareng 4 Hairstylist tetap dan dua tempat khusus buat perawatan. Aturannya dari dulu tetap sama: <strong>jangan sampai pelanggan pulang tapi potongannya belum pas.</strong> Kalau masih ada yang kurang rapi, bilang saja langsung di tempat, dibenerin gratis.</p>
+            <p class="body-md text-muted">Web booking ini dibikin supaya pelanggan nggak perlu buang waktu lama buat antre. Tinggal buat reservasi dari hp, datang tinggal potong.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistik -->
+    <section class="section-sm bg-accent">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item reveal">
+            <div class="number">5</div>
+            <div class="label">Tahun Melayani</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="number">12.000+</div>
+            <div class="label">Pelanggan</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="number">4</div>
+            <div class="label">Hairstylist</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="number">4.8 / 5</div>
+            <div class="label">Rating Pelanggan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni + jam & lokasi -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Testimoni</span>
+          <h2 class="display-lg">Apa kata mereka?</h2>
+        </div>
+        <div class="grid-testimoni">
+          <blockquote class="testimonial-card reveal">
+            <p class="quote">&ldquo;Potongannya rapi, hairstylist-nya enak diajak ngobrol. Sekarang langganan tiap bulan.&rdquo;</p>
+            <div class="author">
+              <div class="avatar">B</div>
+              <div>
+                <div class="name">Bima</div>
+                <div class="role">Mahasiswa</div>
+              </div>
+            </div>
+          </blockquote>
+          <blockquote class="testimonial-card reveal">
+            <p class="quote">&ldquo;Booking dari HP, datang langsung dilayani. Nggak perlu antre lama.&rdquo;</p>
+            <div class="author">
+              <div class="avatar">R</div>
+              <div>
+                <div class="name">Rian</div>
+                <div class="role">Karyawan</div>
+              </div>
+            </div>
+          </blockquote>
+          <blockquote class="testimonial-card reveal">
+            <p class="quote">&ldquo;Anak saya biasanya takut dicukur, di sini malah anteng. Recommended.&rdquo;</p>
+            <div class="author">
+              <div class="avatar">D</div>
+              <div>
+                <div class="name">Ayah Dimas</div>
+                <div class="role">Orang tua</div>
+              </div>
+            </div>
+          </blockquote>
+        </div>
+
+        <div class="row g-4" style="margin-top:80px;">
+          <div class="col-md-6">
+            <h2 class="judul-bagian">Jam Operasional</h2>
+            <table class="table tabel-jam">
+              <tbody>
+                <tr><td>Senin</td><td class="status-libur">Libur</td></tr>
+                <tr><td>Selasa - Kamis</td><td>09.00 - 19.00 WIB</td></tr>
+                <tr><td>Jumat</td><td>09.00 - 20.00 WIB</td></tr>
+                <tr><td>Sabtu</td><td>09.00 - 20.00 WIB</td></tr>
+                <tr><td>Minggu</td><td>09.00 - 20.00 WIB</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.8rem; color:var(--abu); margin-top:14px;">
+              * Booking terakhir 1 jam sebelum tutup. Kalau tanggal merah, cek update jam buka di Instagram kami.
+            </p>
+          </div>
+          <div class="col-md-6">
+            <h2 class="judul-bagian">Lokasi Kami</h2>
+            <div class="kartu-lokasi">
+              <img src="img/hero.jpg" alt="Suasana salon SAKSU" loading="lazy">
+              <div class="lokasi-isi">
+                <strong>SAKSU &mdash; Salon Kelompok Satu</strong>
+                <p>Jl. Veteran No. 60, Pringsewu, Lampung 35373<br>WhatsApp 0812-3456-7890 &middot; IG @saksu.salon<br>Parkiran motor dan mobil tersedia di depan toko.</p>
+                <a href="booking.html" class="btn btn-utama btn-kecil">Booking Sekarang</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="max-width:640px; margin-top:80px;">
+          <h2 class="judul-bagian">Kirim pesan ke kami</h2>
+          <p>Pertanyaan, masukan, atau keluhan — tulis di bawah ini, nanti kami balas lewat email.</p>
+          <form id="formKontak" class="panel" novalidate>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="kNama">Nama</label>
+                  <input type="text" id="kNama" class="form-control" placeholder="Nama kamu">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="kEmail">Email</label>
+                  <input type="email" id="kEmail" class="form-control" placeholder="nama@email.com">
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="kPesan">Pesan</label>
+              <textarea id="kPesan" rows="4" class="form-control" placeholder="Tulis pertanyaan, masukan, atau keluhan di sini..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-utama btn-penuh">Kirim Pesan</button>
+            <p style="font-size:0.84rem; margin-top:12px; text-align:center;" id="kInfo"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slogan -->
+  <section class="slogan">
+    <div class="container lebar-isi">
+      <p>Kami percaya, harga yang lebih mahal tidak selalu berarti kamu lebih puas.</p>
+    </div>
+  </section>
+
+  <!-- Kaki halaman -->
+  <footer>
+    <div class="container">
+      <p class="foot-besar">Booking dulu, datang tinggal potong.</p>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">SAKSU<span>.</span></div>
+          <p>Salon Kelompok Satu — salon di Pringsewu buat potong rambut, cukur jenggot, dan perawatan. Booking dulu dari HP, datang tinggal potong.</p>
+        </div>
+        <div>
+          <h5>Navigasi</h5>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="layanan.html">Layanan</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="konfirmasi.html">Konfirmasi</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Layanan</h5>
+          <ul>
+            <li><a href="layanan.html">Potong Rambut</a></li>
+            <li><a href="layanan.html">Cukur &amp; Jenggot</a></li>
+            <li><a href="layanan.html">Coloring &amp; Smoothing</a></li>
+            <li><a href="layanan.html">Perawatan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Kontak</h5>
+          <p>WhatsApp kami<br><a class="wa-besar" href="https://wa.me/6281234567890">0812-3456-7890</a></p>
+          <ul>
+            <li>Jl. Veteran No. 60, Pringsewu, Lampung 35373</li>
+            <li><a href="https://www.instagram.com/saksu.salon">IG @saksu.salon</a></li>
+            <li><a href="mailto:hello@saksu.id">hello@saksu.id</a></li>
+          </ul>
+          <p style="margin-top:16px;">Jam buka: Selasa&ndash;Kamis 09.00&ndash;19.00, Jumat&ndash;Minggu 09.00&ndash;20.00, Senin libur.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById("formKontak").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nama = document.getElementById("kNama").value.trim();
+      const email = document.getElementById("kEmail").value.trim();
+      const pesan = document.getElementById("kPesan").value.trim();
+      const info = document.getElementById("kInfo");
+
+      if (nama.length < 3 || !email.includes("@") || pesan.length < 5) {
+        info.style.color = "var(--merah)";
+        info.textContent = "Lengkapi dulu nama, email yang benar, dan pesan minimal 5 huruf.";
+        return;
+      }
+
+      const pesanTersimpan = JSON.parse(localStorage.getItem("saksuPesan") || "[]");
+      pesanTersimpan.push({
+        nama: nama,
+        email: email,
+        pesan: pesan,
+        waktu: new Date().toLocaleString("id-ID"),
+      });
+      localStorage.setItem("saksuPesan", JSON.stringify(pesanTersimpan));
+
+      this.reset();
+      info.style.color = "var(--hijau)";
+      info.textContent = "Makasih " + nama + ", pesanmu sudah tercatat di browser (simulasi).";
+      showToast("Pesan berhasil dikirim.", "hijau");
+    });
+  </script>
+  <script>
+    // Header berubah gelap saat halaman di-scroll (pola navbar referensi)
+    window.addEventListener("scroll", function () {
+      document.querySelector(".header-situs").classList.toggle("scrolled", window.scrollY > 40);
+    }, { passive: true });
+  </script>
+</body>
+</html>

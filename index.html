@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAKSU Salon — Booking Online</title>
+  <meta name="description" content="Booking potong rambut, cukur jenggot, dan perawatan rambut di salon SAKSU, Pringsewu, Lampung.">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="beranda">
+
+  <!-- Header: logo teks + navigasi + tombol Booking -->
+  <header class="header-situs">
+    <div class="container bar-atas">
+      <a href="index.html" class="logo">SAKSU<span>.</span></a>
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+        </ul>
+      </nav>
+      <div class="aksi-kanan">
+        <a href="booking.html" class="btn btn-utama btn-kecil">Booking</a>
+        <button type="button" id="btnHamburger" title="Menu" aria-label="Buka menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: foto full-bleed + overlay gelap, teks rata kiri -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-label">Salon Kelompok Satu &middot; Pringsewu</span>
+          <h1 class="display-xl">Tampil Rapi,<br>Nggak Perlu Ngantre.</h1>
+          <p class="sub-hero">Potong rambut, cukur jenggot, dan perawatan di Pringsewu. Booking dulu dari HP, datang tinggal potong.</p>
+          <div class="hero-actions">
+            <a href="booking.html" class="btn btn-utama">Booking Sekarang</a>
+            <a href="layanan.html" class="btn btn-outline">Lihat Layanan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Papan jadwal hari ini: 5 slot berikutnya + tombol Ambil -->
+    <div class="papan-wrap">
+      <div class="container">
+        <aside class="papan-jadwal" aria-label="Jadwal hari ini">
+          <h2>Jadwal hari ini</h2>
+          <p class="papan-tanggal" id="boardTanggal">Memuat tanggal...</p>
+          <div id="boardSlot"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Layanan -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Layanan Kami</span>
+          <h2 class="display-lg">Yang kami kerjakan</h2>
+          <p class="body-lg text-muted">Dari potong rambut sampai perawatan lengkap. Hairstylist kami bantu kamu tampil rapi dan percaya diri, dan yang paling penting, nyaman.</p>
+        </div>
+        <div class="grid-layanan">
+          <article class="kartu-layanan reveal">
+            <div class="kartu-layanan-img"><img src="img/layanan-potong.jpg" alt="Potong rambut pria" loading="lazy"></div>
+            <div class="kartu-layanan-isi">
+              <span class="category">Rambut</span>
+              <h3>Potong Rambut</h3>
+              <p>Potong sesuai maumu, dari fade sampai pompadour. Kalau bingung mau model apa, hairstylist bantu pilihin yang cocok sama bentuk kepala.</p>
+              <div class="price">Mulai Rp 25.000</div>
+              <a href="layanan.html" class="btn btn-outline-dark btn-kecil">Lihat Layanan</a>
+            </div>
+          </article>
+          <article class="kartu-layanan reveal">
+            <div class="kartu-layanan-img"><img src="img/layanan-shaving.jpg" alt="Cukur jenggot" loading="lazy"></div>
+            <div class="kartu-layanan-isi">
+              <span class="category">Jenggot</span>
+              <h3>Cukur &amp; Jenggot</h3>
+              <p>Cukur kumis dan rapikan jenggot pakai handuk hangat, jadi kulit tetap nyaman dan nggak perih.</p>
+              <div class="price">Rp 25.000</div>
+              <a href="layanan.html" class="btn btn-outline-dark btn-kecil">Lihat Layanan</a>
+            </div>
+          </article>
+          <article class="kartu-layanan reveal">
+            <div class="kartu-layanan-img"><img src="img/layanan-hairspa.jpg" alt="Perawatan rambut" loading="lazy"></div>
+            <div class="kartu-layanan-isi">
+              <span class="category">Perawatan</span>
+              <h3>Perawatan</h3>
+              <p>Cuci, blow, facial, sampai hair spa. Solusi lengkap buat rambut dan kulit kepala, biar nggak cuma rapi tapi juga sehat.</p>
+              <div class="price">Mulai Rp 30.000</div>
+              <a href="layanan.html" class="btn btn-outline-dark btn-kecil">Lihat Layanan</a>
+            </div>
+          </article>
+          <article class="kartu-layanan reveal">
+            <div class="kartu-layanan-img"><img src="img/hero.jpg" alt="Paket komplit salon" loading="lazy"></div>
+            <div class="kartu-layanan-isi">
+              <span class="category">Paket</span>
+              <h3>Paket Hemat</h3>
+              <p>Potong, cuci plus blow, dan hair spa sekaligus. Jatuhnya lebih murah daripada pesan satu-satu.</p>
+              <div class="price">Rp 105.000</div>
+              <a href="layanan.html" class="btn btn-outline-dark btn-kecil">Lihat Layanan</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang singkat -->
+    <section class="section bg-surface">
+      <div class="container">
+        <div class="feature-row">
+          <div class="feature-img reveal">
+            <img src="img/interior.jpg" alt="Interior salon SAKSU Pringsewu" loading="lazy">
+          </div>
+          <div class="reveal">
+            <span class="label">Tentang SAKSU</span>
+            <h2 class="display-md mt-2">Dengan pengalaman dan harga yang jelas, kamu berada di tangan yang tepat</h2>
+            <p class="body-lg text-muted mt-3">Booking dulu, datang langsung dilayani tanpa antre lama. Lihat dulu siapa yang cocok sama model yang kamu mau, baru booking. Tidak ada bayar di muka. Bayar di kasir setelah selesai dilayani.</p>
+            <p class="body-md text-muted">&mdash; Tim SAKSU, Salon Kelompok Satu, Pringsewu</p>
+            <a href="tentang.html" class="btn btn-utama mt-3">Cerita Lengkap</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistik -->
+    <section class="section-sm bg-accent">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item reveal">
+            <div class="number">9</div>
+            <div class="label">Layanan</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="number">4</div>
+            <div class="label">Hairstylist</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="number">6</div>
+            <div class="label">Hari Buka</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="number">09.00&ndash;20.00</div>
+            <div class="label">Jam Buka Jumat&ndash;Minggu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ajakan -->
+    <section class="ajakan">
+      <div class="container reveal">
+        <h2 class="display-lg">Dapatkan Potongan Rambut Premiummu</h2>
+        <p>Booking dulu, datang tinggal potong.</p>
+        <a href="booking.html" class="btn btn-utama">Booking Sekarang</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slogan -->
+  <section class="slogan">
+    <div class="container lebar-isi">
+      <p>Kami percaya, harga yang lebih mahal tidak selalu berarti kamu lebih puas.</p>
+    </div>
+  </section>
+
+  <!-- Kaki halaman -->
+  <footer>
+    <div class="container">
+      <p class="foot-besar">Booking dulu, datang tinggal potong.</p>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">SAKSU<span>.</span></div>
+          <p>Salon Kelompok Satu — salon di Pringsewu buat potong rambut, cukur jenggot, dan perawatan. Booking dulu dari HP, datang tinggal potong.</p>
+        </div>
+        <div>
+          <h5>Navigasi</h5>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="layanan.html">Layanan</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="konfirmasi.html">Konfirmasi</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Layanan</h5>
+          <ul>
+            <li><a href="layanan.html">Potong Rambut</a></li>
+            <li><a href="layanan.html">Cukur &amp; Jenggot</a></li>
+            <li><a href="layanan.html">Coloring &amp; Smoothing</a></li>
+            <li><a href="layanan.html">Perawatan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Kontak</h5>
+          <p>WhatsApp kami<br><a class="wa-besar" href="https://wa.me/6281234567890">0812-3456-7890</a></p>
+          <ul>
+            <li>Jl. Veteran No. 60, Pringsewu, Lampung 35373</li>
+            <li><a href="https://www.instagram.com/saksu.salon">IG @saksu.salon</a></li>
+            <li><a href="mailto:hello@saksu.id">hello@saksu.id</a></li>
+          </ul>
+          <p style="margin-top:16px;">Jam buka: Selasa&ndash;Kamis 09.00&ndash;19.00, Jumat&ndash;Minggu 09.00&ndash;20.00, Senin libur.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Papan jadwal hari ini: 5 slot berikutnya yang masih kosong, tombol Ambil isi jam di form booking
+    (function () {
+      const sekarang = new Date();
+      const hari = sekarang.getDay();
+      const tgl = tanggalHariIni();
+      document.getElementById("boardTanggal").textContent =
+        NAMA_HARI[hari] + ", " + sekarang.getDate() + " " + NAMA_BULAN[sekarang.getMonth()] + " " + sekarang.getFullYear();
+
+      // Hash yang sama dengan booking.js (tanpa hairstylist) supaya konsisten
+      function hashSlot(tgl, jam) {
+        let h = 0;
+        const teks = tgl + jam;
+        for (let i = 0; i < teks.length; i++) h = (h * 31 + teks.charCodeAt(i)) % 997;
+        return h;
+      }
+
+      const wadah = document.getElementById("boardSlot");
+      const slot = JAM_OPERASIONAL[hari] || [];
+      const jamSekarang = sekarang.getHours();
+      const tersedia = slot.filter(function (jam) {
+        if (parseInt(jam, 10) <= jamSekarang) return false;
+        return hashSlot(tgl, jam) >= 280;
+      }).slice(0, 5);
+
+      if (slot.length === 0) {
+        wadah.innerHTML = '<p class="papan-kosong">Hari ini kami libur. Booking untuk besok bisa langsung dari halaman booking.</p>';
+        return;
+      }
+      if (tersedia.length === 0) {
+        wadah.innerHTML = '<p class="papan-kosong">Slot hari ini sudah habis. Coba booking untuk besok.</p>';
+        return;
+      }
+      tersedia.forEach(function (jam) {
+        const baris = document.createElement("div");
+        baris.className = "baris-slot";
+        baris.innerHTML =
+          '<span class="jam-slot">' + jam.replace(":", ".") + '</span>' +
+          '<span class="status-slot">Kursi kosong</span>' +
+          '<a class="btn-ambil" href="booking.html?tanggal=' + tgl + '&jam=' + jam + '">Ambil</a>';
+        wadah.appendChild(baris);
+      });
+    })();
+  </script>
+  <script>
+    // Header berubah gelap saat halaman di-scroll (pola navbar referensi)
+    window.addEventListener("scroll", function () {
+      document.querySelector(".header-situs").classList.toggle("scrolled", window.scrollY > 40);
+    }, { passive: true });
+  </script>
+</body>
+</html>
