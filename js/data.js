@@ -8,7 +8,7 @@ const LAYANAN = [
     harga: 105000,
     durasi: 75,
     badge: "Hemat 25rb",
-    deskripsi: "Potong, cuci + blow, sama hair spa sekaligus. Jatuhnya lebih murah daripada pesan satu-satu.",
+    deskripsi: "Potong, cuci + blow, dan hair spa sekaligus.",
     foto: "img/hero.jpg",
   },
   {
@@ -17,7 +17,7 @@ const LAYANAN = [
     kategori: "rambut",
     harga: 35000,
     durasi: 30,
-    deskripsi: "Potong sesuai maumu. Kalau bingung mau model apa, tanya dulu ke hairstylist-nya, nanti dibantu pilihin yang cocok sama bentuk kepala.",
+    deskripsi: "Potong sesuai maumu, dibantu pilih model yang cocok.",
     foto: "img/layanan-potong.jpg",
   },
   {
@@ -26,7 +26,7 @@ const LAYANAN = [
     kategori: "rambut",
     harga: 25000,
     durasi: 30,
-    deskripsi: "Buat anak umur 4 sampai 12 tahun. Hairstylist kami sudah biasa nangani anak kecil, jadi anaknya tetap tenang waktu dicukur.",
+    deskripsi: "Buat anak umur 4–12 tahun, ditangani dengan sabar.",
     foto: "img/layanan-potong-anak.jpg",
   },
   {
@@ -35,7 +35,7 @@ const LAYANAN = [
     kategori: "rambut",
     harga: 30000,
     durasi: 25,
-    deskripsi: "Keramas pakai sampo dan vitamin rambut, terus di-blow biar rambut kelihatan rapi dan nggak lepek.",
+    deskripsi: "Keramas + vitamin rambut, lalu di-blow biar rapi.",
     foto: "img/layanan-cuci-blow.jpg",
   },
   {
@@ -44,7 +44,7 @@ const LAYANAN = [
     kategori: "rambut",
     harga: 150000,
     durasi: 90,
-    deskripsi: "Cat rambut full atau highlight. Warnanya bisa didiskusiin dulu sama hairstylist sebelum mulai.",
+    deskripsi: "Cat full atau highlight, warnanya bisa didiskusikan dulu.",
     foto: "img/layanan-coloring.jpg",
   },
   {
@@ -53,7 +53,7 @@ const LAYANAN = [
     kategori: "rambut",
     harga: 200000,
     durasi: 120,
-    deskripsi: "Buat rambut yang gampang ngembang biar lebih nurut dan gampang diatur. Hasilnya tahan sekitar 2 sampai 3 bulan.",
+    deskripsi: "Rambut lebih nurut dan gampang diatur, tahan 2–3 bulan.",
     foto: "img/layanan-smoothing.jpg",
   },
   {
@@ -62,7 +62,7 @@ const LAYANAN = [
     kategori: "jenggot",
     harga: 25000,
     durasi: 20,
-    deskripsi: "Cukur kumis dan rapihin jenggot pakai handuk hangat, jadi kulit tetap nyaman dan nggak perih.",
+    deskripsi: "Cukur kumis dan jenggot pakai handuk hangat.",
     foto: "img/layanan-shaving.jpg",
   },
   {
@@ -71,7 +71,7 @@ const LAYANAN = [
     kategori: "perawatan",
     harga: 75000,
     durasi: 45,
-    deskripsi: "Bersihin muka menyeluruh plus masker. Cocok buat yang tiap hari motoran dan kena debu jalanan.",
+    deskripsi: "Bersihin muka menyeluruh plus masker.",
     foto: "img/layanan-facial.jpg",
   },
   {
@@ -80,7 +80,7 @@ const LAYANAN = [
     kategori: "perawatan",
     harga: 65000,
     durasi: 40,
-    deskripsi: "Pijat kepala santai plus creambath. Paling enak buat lepas pegal sepulang kuliah atau kerja.",
+    deskripsi: "Pijat kepala santai plus creambath.",
     foto: "img/layanan-hairspa.jpg",
   },
 ];

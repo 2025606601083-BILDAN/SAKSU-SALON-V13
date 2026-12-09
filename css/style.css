@@ -172,12 +172,11 @@ footer strong{color:#fff}
 .judul-kelompok{display:flex;align-items:baseline;gap:16px;margin:48px 0 8px}
 .judul-kelompok:first-child{margin-top:32px}
 .nomor-kelompok{color:var(--oranye);font-size:1.4rem;font-weight:800}
-.jumlah-kelompok{margin-left:auto;color:var(--abu);font-size:.95rem;white-space:nowrap}
 
 /* Baris harga: hover jadi blok oranye penuh (fitur v11/v12 dipertahankan) */
 .daftar-harga{list-style:none;padding:0;margin:0}
-.daftar-harga li{border-bottom:1px solid var(--garis)}
-.baris-harga{display:flex;justify-content:space-between;gap:24px;padding:20px 16px;color:inherit;text-decoration:none}
+.daftar-harga li{border-bottom:1px solid #E9E4E2}
+.baris-harga{display:flex;justify-content:space-between;gap:24px;padding:18px 12px;color:inherit;text-decoration:none}
 .baris-harga:hover{background:var(--oranye);color:#fff}
 .baris-harga:hover .nama{color:#fff}
 .baris-harga:hover .ket{color:#ffe9e0}
@@ -186,11 +185,10 @@ footer strong{color:#fff}
 .baris-harga .ket{display:block;color:var(--abu);font-size:.95rem}
 .kolom-harga{text-align:right;white-space:nowrap}
 .harga-daftar{color:var(--oranye);font-weight:700;font-size:1.25rem;white-space:nowrap}
-.lencana,.badge-hemat,.promo-badge{font-size:.8rem;color:var(--oranye);margin-left:8px;font-weight:600}
-.promo-badge{margin:0}
+.lencana,.badge-hemat{font-size:.8rem;color:var(--oranye);margin-left:8px;font-weight:600}
 
 /* Baris hairstylist: foto kecil + info, baris sederhana (bukan kartu) */
-.stylist-baris{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--garis)}
+.stylist-baris{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid #E9E4E2}
 .stylist-baris img{width:104px;height:104px;object-fit:cover;flex-shrink:0}
 .stylist-baris:hover{background:#fff;box-shadow:inset 3px 0 var(--oranye)}
 .stylist-info .nama{font-weight:600;font-size:1.25rem}
@@ -199,33 +197,33 @@ footer strong{color:#fff}
 @media(max-width:576px){.stylist-baris img{width:80px;height:80px}}
 
 /* Booking: stepper angka besar ala v12 */
-.stepper{display:flex;gap:0;border-bottom:1px solid var(--garis);margin:28px 0;overflow-x:auto}
-.step{flex:1;text-align:left;padding:16px 16px 16px 0;background:none;border:0;border-bottom:3px solid transparent;color:var(--abu);white-space:nowrap;cursor:pointer;font-family:'Jost',sans-serif;font-size:1rem}
-.step .no{display:block;font-size:2rem;font-weight:800;line-height:1;margin-bottom:4px;color:var(--abu)}
+.stepper{display:flex;gap:0;border-bottom:1px solid var(--garis);margin:24px 0;overflow-x:auto}
+.step{flex:1;text-align:left;padding:12px 12px 12px 0;background:none;border:0;border-bottom:2px solid transparent;color:var(--abu);white-space:nowrap;cursor:pointer;font-family:'Jost',sans-serif;font-size:.95rem}
+.step .no{display:inline-block;font-size:1.05rem;font-weight:700;line-height:1;margin-right:8px;color:var(--abu)}
 .step.aktif{border-color:var(--oranye);color:var(--text);font-weight:600}
 .step.aktif .no{color:var(--oranye)}
 .step.selesai{color:var(--text)}
 .step.selesai .no{color:var(--coklat)}
 
-/* Banner promo: kartu putih dengan aksen oranye kiri */
-.promo-banner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--garis);border-left:4px solid var(--oranye);padding:24px;margin-bottom:32px}
-.promo-banner h4{margin:0 0 4px}
-.promo-banner p{margin:0;color:var(--text-muted);font-size:.95rem}
+/* Banner promo: satu baris teks polos + tombol kecil, tanpa latar/border tebal */
+.promo-banner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #E9E4E2;margin-bottom:24px}
+.promo-banner p{margin:0;font-size:1rem}
+.promo-banner .ket{color:var(--abu);font-size:.95rem}
 
 /* Kartu pilih layanan & hairstylist (dibuat booking.js) */
-.card-layanan-pilih{display:flex;align-items:center;gap:14px;padding:14px 12px;border-bottom:1px solid var(--garis);cursor:pointer;background:var(--bg);transition:background .2s,box-shadow .2s}
+.card-layanan-pilih{display:flex;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid #E9E4E2;cursor:pointer;background:var(--bg)}
 .card-layanan-pilih:hover{background:#fff}
-.card-layanan-pilih img{width:64px;height:64px;object-fit:cover;flex-shrink:0}
+.card-layanan-pilih img{width:56px;height:56px;object-fit:cover;flex-shrink:0}
 .card-layanan-pilih input{accent-color:var(--oranye);margin-left:auto}
 .card-layanan-pilih .info{flex:1}
 .card-layanan-pilih .nama,.card-hairstylist-pilih .nama{font-weight:600}
 .card-layanan-pilih .detail,.role{color:var(--abu);font-size:.92rem}
 .selected{background:#fff;box-shadow:inset 3px 0 var(--oranye)}
-.grid-pilih-hairstylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:32px}
-.card-hairstylist-pilih{border:1px solid var(--garis);padding:20px 16px;cursor:pointer;background:var(--bg);text-align:left;transition:border-color .2s,background .2s}
+.grid-pilih-hairstylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:24px}
+.card-hairstylist-pilih{border:1px solid var(--garis);padding:16px 12px;cursor:pointer;background:var(--bg);text-align:left;transition:border-color .2s,background .2s}
 .card-hairstylist-pilih:hover{border-color:var(--oranye);background:#fff}
-.card-hairstylist-pilih.selected{border-color:var(--oranye);background:#fff;box-shadow:inset 3px 0 var(--oranye)}
-.card-hairstylist-pilih img{width:72px;height:72px;object-fit:cover;margin-bottom:12px}
+.card-hairstylist-pilih.selected{border-color:var(--oranye);background:#fff}
+.card-hairstylist-pilih img{width:64px;height:64px;object-fit:cover;margin-bottom:10px}
 .card-hairstylist-pilih .rating{color:var(--abu);font-size:.9rem}
 
 /* Slot jam */
@@ -247,7 +245,7 @@ footer strong{color:#fff}
 .nav-step{display:flex;justify-content:space-between;gap:12px;margin-top:32px}
 
 /* Panel & ringkasan (panel ringkasan gelap dipertahankan) */
-.panel{border:1px solid var(--garis);background:var(--surface);padding:24px}
+.panel{border:1px solid var(--garis);background:var(--surface);padding:20px}
 .panel h3{margin-bottom:16px}
 .panel-ringkasan{background:var(--coklat);color:#fff;border-color:var(--coklat)}
 .panel-ringkasan h3{color:#fff}

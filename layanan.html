@@ -23,7 +23,6 @@
         </ul>
       </nav>
       <div class="aksi-kanan">
-        <a href="booking.html" class="btn btn-utama btn-kecil">Booking</a>
         <button type="button" id="btnHamburger" title="Menu" aria-label="Buka menu"></button>
       </div>
     </div>
@@ -39,7 +38,7 @@
           <span>Layanan</span>
         </div>
         <h1 class="display-lg">Layanan</h1>
-        <p>Semua harga sudah bersih tanpa tambahan biaya di kasir. Klik salah satu baris untuk langsung lanjut ke halaman booking.</p>
+        <p>Semua harga sudah bersih, tanpa biaya tambahan di kasir.</p>
       </div>
     </header>
 
@@ -51,7 +50,7 @@
         <!-- Bagian 2: kenalan sama hairstylist, datanya juga dari data.js -->
         <div class="section-header reveal" style="margin-top:80px;">
           <h2 class="display-lg">Hairstylist kami</h2>
-          <p class="body-lg text-muted">Rating di bawah diambil dari penilaian pelanggan setelah potong. Kamu bisa langsung booking dengan hairstylist pilihanmu.</p>
+          <p class="body-lg text-muted">Rating dari penilaian pelanggan setelah potong.</p>
         </div>
         <div id="hairstylistGrid"></div>
       </div>
@@ -129,11 +128,9 @@
       const h2 = document.createElement("h2");
       h2.className = "judul-kelompok";
       const nomor = String(idx + 1).padStart(2, "0");
-      const jumlah = kel.ids.length + (kel.ids.length > 1 ? " layanan" : " layanan");
       h2.innerHTML =
         '<span class="nomor-kelompok">' + nomor + '</span>' +
-        "<span>" + kel.judul + "</span>" +
-        '<span class="jumlah-kelompok">' + jumlah + "</span>";
+        "<span>" + kel.judul + "</span>";
       grid.appendChild(h2);
 
       const ul = document.createElement("ul");

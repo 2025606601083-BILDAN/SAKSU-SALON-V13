@@ -2,6 +2,14 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [13.2.0] — 9 Desember 2026
+
+- Minimalis Layanan & Booking atas permintaan user (beranda v13.1 sudah oke).
+- Layanan: jumlah "N layanan" di kanan judul kelompok dihapus (nomor 01–05 tetap); deskripsi tiap layanan dipersingkat jadi satu baris pendek (maks. 57 karakter) di js/data.js; intro page-header jadi satu baris; intro bagian hairstylist jadi satu baris; badge "Hemat 25rb" dipertahankan sebagai teks kecil polos (sudah tanpa latar/border); baris harga dirapikan (padding lebih kecil, garis pemisah lebih tipis dan halus); baris hairstylist dirapikan jaraknya.
+- Booking: stepper jadi angka kecil sebaris dengan label langkah (tetap 3 langkah); banner promo jadi satu baris teks polos + tombol kecil, tanpa latar/border tebal (tombol tetap memilih Paket Komplit); kartu pilihan layanan dan hairstylist dibuat lebih flat — padding lebih kecil, tanpa shadow, gambar lebih kecil; panel ringkasan gelap dan kotak chat WA dipertahankan, padding dirapikan.
+- Tombol oranye "Booking" di kanan header dihapus di Layanan dan Booking saja (tautan "Booking" sudah ada di navigasi); header halaman lain tidak disentuh.
+- Harga, durasi, nama, data, foto, warna, font, dan semua logika booking tidak berubah; js/main.js dan js/booking.js tidak diubah.
+
 ## [13.1.0] — 9 Desember 2026
 
 - Penyederhanaan v13 ("Sederhana") atas permintaan user: beranda jadi lebih lega — statistik, CTA band gelap, dan label oranye kecil di atas section-header dihapus (statistik dan testimoni tetap ada di halaman Tentang saja; beranda memang tidak pernah punya testimoni). Label kategori yang mengulang judul di 4 kartu layanan beranda juga dihapus.
