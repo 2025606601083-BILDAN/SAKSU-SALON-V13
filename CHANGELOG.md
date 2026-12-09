@@ -2,6 +2,14 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [13.1.0] — 9 Desember 2026
+
+- Penyederhanaan v13 ("Sederhana") atas permintaan user: beranda jadi lebih lega — statistik, CTA band gelap, dan label oranye kecil di atas section-header dihapus (statistik dan testimoni tetap ada di halaman Tentang saja; beranda memang tidak pernah punya testimoni). Label kategori yang mengulang judul di 4 kartu layanan beranda juga dihapus.
+- Kartu hairstylist di Layanan dikembalikan jadi baris sederhana seperti v12 (foto kecil, nama, peran, spesialis, rating, tombol booking), bukan kartu besar berfoto.
+- Hover kartu layanan disederhanakan: tanpa zoom foto dan tanpa naik, hanya border oranye. Hal yang sama untuk kartu lokasi di Tentang.
+- CSS dibersihkan dari aturan yang sudah tidak terpakai (`.service-card`, `.service-grid`, `.cta-banner`, `.ajakan`, `.btn-gelap`, `.btn-hero`, `.judul-hero`, `.isi-hero`, `.remah`, `.bagian`, `.statistik`, `.foto-biasa`, `.tautan`, `.copyright`, dan lain-lain); kini satu gaya kartu dan satu gaya tombol saja.
+- Isi, data, dan fitur tidak berubah: brand SAKSU, 9 layanan, 4 Kak, jam buka, alamat, cerita garasi 2021, hero, papan "Jadwal hari ini", booking 3 langkah, riwayat + tiket konfirmasi, kotak chat WA, band slogan, footer. js/data.js, js/main.js, js/booking.js tidak diubah.
+
 ## [13.0.0] — 9 Desember 2026
 
 - Reskin total mengikuti sistem desain referensi (varian Next Salon yang dipilih user karena kelihatan lebih rapi dari v12): skala tipografi display Jost (display-xl/lg/md), tombol tinggi 56px, kartu layanan berborder dengan hover naik + border oranye dan zoom foto, section-header berlabel oranye kecil, hero full-bleed rata kiri (label, judul besar, 2 tombol), page-header gelap dengan breadcrumb di semua halaman dalam, footer grid 4 kolom, form dengan input 14px 16px + ring fokus oranye, testimoni kartu berborder dengan avatar inisial, statistik angka oranye rata tengah, CTA gelap rata tengah. Header kini fixed dan berubah gelap saat di-scroll (tanpa mengubah js/main.js — toggle lewat script inline kecil di tiap halaman).
